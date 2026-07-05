@@ -3,11 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TOP NOTCH MOVERS</title>
-    <link rel="stylesheet" href="CSS/ESTILOS.CSS">
-
+    <title>Mudanzas Premium | Tu Hogar en Buenas Manos</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos de FontAwesome para el camión, las cajas y WhatsApp -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <h1>TOP NOTCH MOVERS</h1>
+
+    <!-- Fondo dinámico de partículas abstractas hechas con CSS -->
+    <div class="bg-glow"></div>
+
+    <!-- Encabezado / Navegación -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-truck-moving fast-truck"></i>
+            <span>TOP NOTCH <span class="tech-text">MOVERS</span></span>
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#valores">Por qué elegirnos</a>
+        </nav>
+    </header>
+
+    <!-- Sección Hero (Principal) -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Mudanzas sin estrés. <br><span class="gradient-text">Rápido, Seguro y Profesional.</span></h1>
+            <p>Nos encargamos de todo el proceso para que solo te preocupes por disfrutar de tu nuevo espacio. Embalaje premium y cuidado absoluto.</p>
+            <a href="https://wa.me/1234567890" class="btn-primary" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
+            </a>
+        </div>
+        <div class="hero-visual">
+            <div class="box-container">
+                <div class="animated-box"><i class="fa-solid fa-box-open"></i></div>
+                <div class="animated-truck"><i class="fa-solid fa-truck-ramp-box"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="servicios" class="services-section">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                <h3>Residencial</h3>
+                <p>Mudamos todo tu hogar con mantas protectoras y personal capacitado para cuidar cada mueble.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+                <h3>Corporativa</h3>
+                <p>Logística eficiente para oficinas y empresas. Minimizamos el tiempo de inactividad de tu negocio.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><i class="fa-solid fa-dolly"></i></div>
+                <h3>Embalaje Especial</h3>
+                <p>Cajas de alta resistencia, plástico burbuja y empaque a medida para objetos frágiles o de valor.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Valores / Diferenciadores -->
+    <section id="valores" class="benefits-section">
+        <div class="benefits-container">
+            <h2 class="section-title">¿Por qué somos únicos?</h2>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <span class="benefit-number">01</span>
+                    <div class="benefit-text">
+                        <h3>Puntualidad Milimétrica</h3>
+                        <p>Llegamos exactamente a la hora acordada. Tu tiempo vale oro para nosotros.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">02</span>
+                    <div class="benefit-text">
+                        <h3>Seguro de Carga</h3>
+                        <p>Tus pertenencias viajan protegidas y aseguradas ante cualquier eventualidad.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">03</span>
+                    <div class="benefit-text">
+                        <h3>Precios Cerrados</h3>
+                        <p>Sin sorpresas de última hora ni tarifas ocultas. Lo que cotizas es lo que pagas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Cierre con llamado a la acción -->
+    <footer>
+        <h2>¿Listo para mudarte sin dolores de cabeza?</h2>
+        <p>Haz clic abajo y reciba una tarifa estimada en menos de 5 minutos.</p>
+        <a href="https://wa.me/1234567890" class="btn-primary pulse-animation" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> Hablar con un Asesor
+        </a>
+        <div class="footer-bottom">
+            <p>&copy; 2026  TOP NOTCH MOVERS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp permanente -->
+    <a href="https://wa.me/1234567890" class="whatsapp-floating" target="_blank" aria-label="Contacto por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
 </body>
 </html>

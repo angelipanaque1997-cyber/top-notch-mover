@@ -1,0 +1,462 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+:root {
+    --bg-dark: #0a0f1d;
+    --bg-card: #131c31;
+    --primary: #ff5e3a;       /* Naranja vibrante para acción y movimiento */
+    --secondary: #00e676;     /* Verde WhatsApp brillante */
+    --text-main: #ffffff;
+    --text-muted: #8fa0dd;
+    --accent-blue: #00f2fe;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Fondo con efecto de brillo de neón estático/dinámico */
+.bg-glow {
+    position: fixed;
+    top: -20%;
+    left: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(255, 94, 58, 0.08) 0%, rgba(0, 242, 254, 0.03) 50%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
+    animation: drift 20s infinite alternate ease-in-out;
+}
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(10vw, 10vh) scale(1.2); }
+}
+
+/* ==========================================================================
+   2. NAVBAR
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fast-truck {
+    color: var(--primary);
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.tech-text {
+    color: var(--accent-blue);
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   3. HERO SECTION (ZONA PRINCIPAL)
+   ========================================================================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    padding-top: 100px;
+    position: relative;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(45deg, var(--primary), var(--accent-blue));
+    -webkit-background-clip: text; /* Para navegadores basados en WebKit (Chrome, Safari, Edge) */
+    background-clip: text;         /* Propiedad estándar para compatibilidad total */
+    -webkit-text-fill-color: transparent;
+    color: transparent;            /* Respaldo en caso de que falle el gradiente */
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+/* Botón de acción principal */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #12c2e9, #c471ed, #f64f59);
+    background-size: 200% auto;
+    color: white;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 20px rgba(246, 79, 89, 0.3);
+    transition: all 0.4s ease;
+}
+
+.btn-primary:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(246, 79, 89, 0.5);
+}
+
+/* Elementos visuales animados en el Hero */
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 400px;
+}
+
+.box-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Forma orgánica cambiante */
+    animation: morphing 8s infinite alternate ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.animated-box {
+    font-size: 5rem;
+    color: var(--accent-blue);
+    position: absolute;
+    animation: floatItem 4s infinite ease-in-out;
+}
+
+.animated-truck {
+    font-size: 3.5rem;
+    color: var(--primary);
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    animation: driveIn 6s infinite linear;
+}
+
+/* ==========================================================================
+   4. SERVICIOS (TARJETAS IMPACTANTES)
+   ========================================================================== */
+.services-section {
+    padding: 100px 8%;
+    background-color: rgba(19, 28, 49, 0.4);
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary);
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--bg-card);
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de borde iluminado al pasar el cursor */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 94, 58, 0.1), transparent);
+    transform: translateY(-100%);
+    transition: transform 0.6s;
+}
+
+.service-card:hover::before {
+    transform: translateY(100%);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 94, 58, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .card-icon {
+    transform: scale(1.1) rotate(-5deg);
+    color: var(--accent-blue);
+}
+
+.service-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   5. VALORES (DISEÑO ASIMÉTRICO)
+   ========================================================================== */
+.benefits-section {
+    padding: 100px 8%;
+}
+
+.benefits-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.benefit-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.05);
+    line-height: 1;
+    transition: color 0.3s;
+}
+
+.benefit-item:hover .benefit-number {
+    color: var(--primary);
+}
+
+.benefit-text h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.benefit-text p {
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   6. FOOTER Y LLAMADO A LA ACCIÓN
+   ========================================================================== */
+footer {
+    background: linear-gradient(to top, #060a14, var(--bg-card));
+    padding: 80px 8%;
+    text-align: center;
+    position: relative;
+}
+
+footer h2 {
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   7. ANIMACIONES Y BOTÓN FLOTANTE WHATSAPP
+   ========================================================================== */
+.whatsapp-floating {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--secondary);
+    color: white;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.2rem;
+    box-shadow: 0 8px 25px rgba(0, 230, 118, 0.4);
+    z-index: 999;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-floating:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+/* --- KEYFRAMES ANIMACIONES --- */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes morphing {
+    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+    100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+}
+
+@keyframes floatItem {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.05); }
+}
+
+@keyframes driveIn {
+    0% { transform: translateX(-20px) scaleX(1); opacity: 0; }
+    10% { opacity: 1; }
+    40% { transform: translateX(0) scaleX(1); }
+    50% { transform: translateX(0) scaleX(-1); } /* Simula vuelta */
+    90% { opacity: 1; }
+    100% { transform: translateX(-20px) scaleX(-1); opacity: 0; }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.6); }
+    70% { box-shadow: 0 0 0 20px rgba(0, 230, 118, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN (MÓVILES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 968px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 140px;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    nav {
+        display: none; /* Simplificado para móviles sin JS */
+    }
+    .hero-visual {
+        width: 100%;
+        height: 250px;
+    }
+    .box-container {
+        width: 200px;
+        height: 200px;
+    }
+}
